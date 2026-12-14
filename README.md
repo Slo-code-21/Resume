@@ -1,6 +1,6 @@
 # Krutika Patil
 
-Interactive résumé featuring a Pune skyline at sunset and at night, local time in Pune, a career timeline, searchable skills, education, a ServiceNow certification and a downloadable CV.
+Interactive résumé featuring an interactive ServiceNow workflow background, local time in Pune, a career timeline, searchable skills, education, a ServiceNow certification and a downloadable CV.
 
 ## Preview
 
@@ -17,4 +17,4 @@ Open `index.html` or run `python -m http.server 8000` in the project directory. 
 
 GitHub Pages serves the root of `gh-pages` at [krutika.cv](https://krutika.cv). After testing changes on `main`, merge them into `gh-pages` to publish. Keep the branch’s `CNAME` and `.nojekyll` files.
 
-The illustrations were generated for the site. DM Sans is included under the SIL Open Font License in `assets/OFL-dm.txt`.
+The background artwork was generated for the site. DM Sans is included under the SIL Open Font License in `assets/OFL-dm.txt`.
