@@ -6,10 +6,10 @@
   <meta name="description" content="Krutika Patil, Associate Software Engineer at Flex in Pune. Explore my work with ServiceNow, automation and enterprise integrations.">
   <title>Krutika Patil · Associate Software Engineer</title>
   <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
-  <link rel="preload" href="assets/pune.webp" as="image">
-  <link rel="stylesheet" href="style.css?v=2">
-  <script src="resume.js?v=2" defer></script>
-  <script src="app.js?v=2" defer></script>
+  <link rel="preload" href="assets/flow.webp" as="image">
+  <link rel="stylesheet" href="style.css?v=3">
+  <script src="resume.js?v=3" defer></script>
+  <script src="app.js?v=3" defer></script>
 </head>
 <body>
   <svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
@@ -63,7 +63,27 @@
         <p class="intro"></p>
         <div class="links"></div>
       </div>
+      <div class="workflow" role="group" aria-label="Explore my ServiceNow work">
+        <svg class="wires" aria-hidden="true" viewBox="0 0 1000 1000" preserveAspectRatio="none">
+          <path id="wire" d="M-10 190H156Q184 190 184 232V324Q184 364 157 364H122Q97 364 97 404V555Q97 595 124 595H159Q186 595 186 635V740Q186 780 159 780H-10"/>
+          <use href="#wire" transform="translate(1000 0) scale(-1 1)"/>
+        </svg>
+        <button data-item="catalog"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></button>
+        <button data-item="flows"><svg viewBox="0 0 24 24"><rect x="8.5" y="2" width="7" height="6" rx="1.5"/><rect x="2" y="16" width="7" height="6" rx="1.5"/><rect x="15" y="16" width="7" height="6" rx="1.5"/><path d="M12 8v4m-6.5 4v-4h13v4"/></svg></button>
+        <button data-item="code"><svg viewBox="0 0 24 24"><path d="m7 7-5 5 5 5m10-10 5 5-5 5M14 4l-4 16"/></svg></button>
+        <button data-item="incidents"><svg viewBox="0 0 24 24"><path d="M6 9a6 6 0 1 1 12 0q0 5 3 8H3q3-3 3-8M10 20a2.2 2.2 0 0 0 4 0"/><circle cx="18" cy="5" r="3.7" fill="#8ddc62" stroke="none"/></svg></button>
+        <button data-item="data"><svg viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14a8 3 0 0 0 16 0V5M4 12a8 3 0 0 0 16 0"/></svg></button>
+        <button data-item="testing"><svg viewBox="0 0 24 24"><path d="m12 2 8 3v6c0 6-4 9-8 11-4-2-8-5-8-11V5zM8.5 12l2.3 2.3 4.9-5"/></svg></button>
+      </div>
+      <a href="#experience" class="scroll" aria-label="Scroll to experience"><svg viewBox="0 0 24 24"><rect x="5" y="1" width="14" height="22" rx="7"/><path d="M12 6v4"/></svg></a>
     </section>
+    <dialog aria-labelledby="example-title" id="example">
+      <form method="dialog"><button class="icon" aria-label="Close"><svg><use href="#i-close"/></svg></button></form>
+      <div class="example-icon"></div>
+      <h2 id="example-title"></h2>
+      <p></p>
+      <a href="#experience">View experience</a>
+    </dialog>
     <div id="resume"></div>
   </main>
   <footer id="contact">

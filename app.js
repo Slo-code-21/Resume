@@ -235,3 +235,36 @@ window.addEventListener('beforeprint', () => {
 window.addEventListener('afterprint', () => {
   if (previous) entries.forEach((entry, i) => { entry.open = previous[i] })
 })
+
+// Each illustration opens an example from the résumé without leaving the page.
+const examples = {
+  catalog: ['Service catalog', 1, 1],
+  flows: ['Approval workflows', 0, 0],
+  code: ['Automation', 0, 3],
+  incidents: ['Incident management', 0, 1],
+  data: ['Integrations', 0, 2],
+  testing: ['Automated testing', 0, 4]
+}
+const dialog = select('#example')
+for (const button of document.querySelectorAll('.workflow button')) {
+  const [label, job, point] = examples[button.dataset.item]
+  button.setAttribute('aria-label', label)
+  button.setAttribute('aria-haspopup', 'dialog')
+  button.addEventListener('click', () => {
+    const [title, description] = resume.experience[job].points[point]
+    dialog.querySelector('.example-icon').replaceChildren(button.firstElementChild.cloneNode(true))
+    dialog.querySelector('h2').textContent = title
+    dialog.querySelector('p').textContent = description
+    dialog.querySelector('a').onclick = () => {
+      entries[job].open = true
+      dialog.close()
+    }
+    dialog.showModal()
+  })
+}
+dialog.addEventListener('click', event => {
+  if (event.target !== dialog) return
+  const box = dialog.getBoundingClientRect()
+  if (event.clientX < box.left || event.clientX > box.right ||
+      event.clientY < box.top || event.clientY > box.bottom) dialog.close()
+})

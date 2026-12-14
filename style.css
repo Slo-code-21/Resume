@@ -3,34 +3,34 @@
 
 :root {
   color-scheme: light;
-  --paper: #fffcfa;
-  --ink: #22142f;
-  --muted: #5f5668;
-  --accent: #83395a;
-  --line: #e4dfe1;
-  --panel: #f5eff6;
-  --header: #fffcfaf2;
-  --button: #251632;
-  --on-button: #fff8fc;
-  --spot: #ffe4d3;
-  --rail: #af6382;
+  --paper: #fcfffe;
+  --ink: #092e34;
+  --muted: #435c61;
+  --accent: #006c58;
+  --line: #d7e6e3;
+  --panel: #eff8f6;
+  --header: #fcfffef2;
+  --button: #07363b;
+  --on-button: #ffffff;
+  --spot: #dcf8dd;
+  --rail: #14846b;
   --bar: 84px;
   scroll-padding-top: var(--bar);
   scroll-behavior:smooth;
 }
 :root[data-theme="dark"] {
   color-scheme:dark;
-  --paper:#100e22;
-  --ink:#fff6f0;
-  --muted:#c3bace;
-  --line:#36324b;
-  --panel:#1a1632;
-  --header:#100e22f2;
-  --button:#ffe0c9;
-  --on-button:#1d1635;
-  --spot:#3d2742;
-  --accent:#ffb594;
-  --rail:#ffaf89;
+  --paper:#061d21;
+  --ink:#effff9;
+  --muted:#b9d6d0;
+  --line:#29494a;
+  --panel:#0c292e;
+  --header:#061d21f2;
+  --button:#9aeab2;
+  --on-button:#073637;
+  --spot:#163f3e;
+  --accent:#9feeb5;
+  --rail:#8fe29a;
 }
 * {box-sizing:border-box}
 body,h1,h2,h3,p,ul {margin:0}
@@ -68,27 +68,58 @@ nav a[aria-current]::after,nav a:hover::after {transform:scaleX(1)}
 #menu,.sun,[data-theme=dark] .moon {display:none}
 [data-theme=dark] .sun {display:block}
 
-/* Preserve the illustrated skyline below the copy even at larger text sizes. */
+/* Fill the visible viewport. Let enlarged text increase the section height. */
 .hero {
-  display:grid; place-items:center; isolation:isolate; position:relative;
-  min-height:clamp(650px,48.7vw,900px);
-  padding:calc(var(--bar) + 3rem) 0 clamp(10.8rem,14vw,16rem);
-  text-align:center;
+  position:relative; isolation:isolate; display:flex; flex-direction:column;
+  justify-content:center; align-items:center; text-align:center;
+  min-height:100vh; min-height:100dvh; padding:calc(var(--bar) + 2rem) 0 max(9rem,19vh);
+  background:#e5fbf7;
 }
 .sky,.sky::before,.sky::after {position:absolute;inset:0}
-.sky {z-index:-1; background:linear-gradient(#d5bcec,#ffd0cd 75%); overflow:hidden}
-.sky::before,.sky::after {
-  content:""; background-position:center bottom; background-size:100% auto; background-repeat:no-repeat;
-  mask-image:linear-gradient(to top,black min(32vw,66%),transparent min(46.5vw,110%));
-  transition:opacity .65s ease-in-out;
+.sky {z-index:-1;overflow:hidden}
+.sky::before,.sky::after {content:""}
+.sky::before {background:url(assets/flow.webp) center / 100% 100% no-repeat}
+.sky::after {
+  background:radial-gradient(circle,#157a6e40 .85px,transparent 1.1px) center / 23px 23px;
+  mask-image:radial-gradient(ellipse 44% 52% at center,transparent 42%,#000 90%,transparent 150%);
 }
-.sky::before {background-image:linear-gradient(to bottom,#fff5ff6b,#ffeed94f 54%,transparent 83%),url(assets/pune.webp);background-size:100% 100%,100% auto}
-.sky::after {background-image:url(assets/night.webp); opacity:0}
-[data-theme=dark] .sky {background:#0a073d}
-@media(min-width:1550px) {
-  .sky::before,.sky::after {mask-image:none}
+[data-theme=dark] .hero {background:#052329}
+[data-theme=dark] .sky::before {filter:invert(1) hue-rotate(178deg);opacity:.63}
+[data-theme=dark] .sky::after {opacity:.55;background-image:radial-gradient(circle,#83eca780 1px,transparent 1.2px)}
+.workflow {position:absolute;inset:0;pointer-events:none;--size:clamp(54px,4.8vw,80px)}
+.wires {width:100%;height:100%;stroke:#228f8385;stroke-width:1.4}
+.wires path,.wires use {vector-effect:non-scaling-stroke}
+.workflow button,.example-icon {
+  display:grid;place-items:center; width:var(--size);height:var(--size);border-radius:28%;
+  border:1px solid #ffffffd9;color:#006659;background:linear-gradient(140deg,#fff,#d8f9ef);
+  box-shadow:0 9px 25px #17695b20,0 2px 3px #15534520,inset 0 -3px 5px #288a7514;
 }
-[data-theme=dark] .sky::after {opacity:1}
+.workflow button {position:absolute;translate:-50% -50%;pointer-events:auto;transition:scale .2s,box-shadow .2s}
+.workflow button svg,.example-icon svg {width:48%;height:48%;stroke-width:1.65}
+.workflow button:is(:hover,:focus-visible) {scale:1.12;box-shadow:0 0 0 6px #49d39940,0 9px 22px #07363b35}
+.workflow button:is(:hover,:focus-visible)::after {
+  content:attr(aria-label);position:absolute;top:112%;font-size:.8125rem;white-space:nowrap;
+  padding:.22rem .65rem;border-radius:8px;background:var(--button);color:var(--on-button);
+}
+.workflow [data-item=catalog] {left:18.4%;top:26%}
+.workflow [data-item=flows] {left:9.7%;top:48%}
+.workflow [data-item=code] {left:18.6%;top:69%}
+.workflow [data-item=incidents] {left:81.6%;top:26%}
+.workflow [data-item=data] {left:90.3%;top:48%}
+.workflow [data-item=testing] {left:81.4%;top:69%}
+.workflow [data-item=flows],.workflow [data-item=testing] {background:linear-gradient(125deg,#d8f8a9,#89e497);color:#063d35}
+.workflow [data-item=code],.workflow [data-item=incidents] {background:linear-gradient(145deg,#12585a,#052b35);color:#ecfffb;border-color:#266669}
+.scroll {position:absolute;bottom:clamp(18px,5vh,64px);display:grid;place-items:center;width:46px;height:46px;border-radius:50%;background:#ffffffd9;color:#053b38;box-shadow:0 2px 15px #02443a28}
+.scroll svg {height:26px;width:26px;stroke-width:1.55}
+@keyframes wheel {0%,100% {transform:translateY(0)}50% {transform:translateY(4px)}}
+@media(prefers-reduced-motion:no-preference){.scroll path {animation:wheel 2s ease-in-out infinite}}
+#example {color:var(--ink);background:var(--paper);padding:2rem;border:none;border-radius:24px;width:min(90%,460px)}
+#example::backdrop {background:#03232977;backdrop-filter:blur(6px)}
+#example form {float:right}
+.example-icon {--size:54px}
+#example h2 {font-size:1.75rem;margin:1.4rem 0 .75rem}
+#example p {color:var(--muted);margin-bottom:1.3rem}
+#example a {color:var(--accent);text-decoration:underline;font-weight:700}
 .hero-copy {display:flex; flex-direction:column; align-items:center}
 .place {font-size:.95rem; font-weight:700; letter-spacing:-.012em; gap:.42rem; margin-bottom:1rem}
 .place svg {width:17px;height:17px;stroke-width:2}
@@ -160,8 +191,8 @@ details+details::after {content:"";position:absolute;top:0;left:calc(var(--time)
 .medal {width:55px;height:55px;border-radius:50%;background:var(--spot);display:grid;place-items:center}
 .medal svg {width:26px;height:26px;stroke-width:1.6}
 .degree+.degree .medal {background:var(--panel)}
-footer {padding:4rem 0 2rem;background:linear-gradient(120deg,#e5d7f9,#ffdad4 75%,#ffe0c9)}
-[data-theme=dark] footer {background:linear-gradient(120deg,#1b1652,#331d52 75%,#4b2855)}
+footer {padding:4rem 0 2rem;background:linear-gradient(120deg,#dcf9f5,#e0faea 75%,#9aeab2)}
+[data-theme=dark] footer {background:linear-gradient(120deg,#113436,#0d343b 75%,#175347)}
 footer h2 {font-size:clamp(3rem,5vw,5rem)}
 .email {margin-top:1rem}
 .copy {font-size:1.15rem;letter-spacing:-.025em;overflow-wrap:anywhere}
@@ -175,7 +206,7 @@ footer h2 {font-size:clamp(3rem,5vw,5rem)}
   .wrap:not(.bar) {width:88%}
   nav {gap:1.5rem}
   .actions {gap:.45rem}
-  .hero {min-height:630px}
+
   #experience {--gap:2.6rem}
 }
 @media(max-width:940px) {
@@ -183,10 +214,12 @@ footer h2 {font-size:clamp(3rem,5vw,5rem)}
   .bar {width:90%; grid-template-columns:1fr auto}
   #menu {display:flex}
   .brand {width:46px}
-  nav {display:none; position:absolute; top:100%; left:0; padding:1.1rem 5% 1.7rem; width:100%; background:var(--paper); box-shadow:0 15px 20px #25163214}
+  nav {display:none; position:absolute; top:100%; left:0; padding:1.1rem 5% 1.7rem; width:100%; background:var(--paper); box-shadow:0 15px 20px #07363b14}
   header.open nav {display:flex; flex-direction:column; align-items:start; gap:.3rem}
   .intro {max-width:28em}
-  .hero {min-height:610px;padding:7rem 0 11rem}
+  h1 {font-size:9vw}
+  .intro {width:58vw}
+  .workflow {--size:48px}
 
   #experience {--time:26%}
   .date {font-size:.9375rem}
@@ -201,16 +234,14 @@ footer h2 {font-size:clamp(3rem,5vw,5rem)}
   .actions {gap:.3rem}
   .actions .btn {font-size:.875rem; min-height:40px;padding:.65rem .95rem;gap:.4rem}
   .actions .btn svg {width:16px;height:16px}
-  .hero {min-height:0; padding:7.8rem 0 clamp(13rem,34vw,17rem)}
-  .sky {background:linear-gradient(#d3baef,#ffd0cd 70%,#ffb590)}
-  [data-theme=dark] .sky {background:linear-gradient(#0c0937,#211467)}
-  .sky::before,.sky::after {
-    background-size:auto clamp(24rem,79vw,34rem);
-    background-position:96% bottom;
-    background-color:transparent;
-    mask-image:linear-gradient(0deg,black 0%,black 32%,transparent 58%);
-  }
-  .sky::before {background-image:url(assets/pune.webp)}
+  .hero {padding:calc(var(--bar) + 2rem) 0 max(8rem,19svh)}
+  .sky::before {background-size:145% 100%}
+  .intro {width:auto}
+  .wires {display:none}
+  .workflow {position:relative;display:flex;margin-top:2.75rem;align-items:center;justify-content:space-between;width:min(92%,420px);--size:clamp(44px,12vw,54px)}
+  .workflow::before {content:"";position:absolute;inset:50% 0 auto;height:1px;background:#348f83}
+  .workflow button[data-item] {position:relative;translate:none;left:auto;top:auto}
+  .workflow button:is(:hover,:focus-visible)::after {display:none}
   .hero .wrap.hero-copy {width:92%}
   h1 {font-size:clamp(3rem,13.7vw,6.4rem);letter-spacing:-.058em}
   .place {font-size:.9rem;margin-bottom:1.2rem}
@@ -247,7 +278,8 @@ footer h2 {font-size:clamp(3rem,5vw,5rem)}
   .bar {width:94%}
   .actions {gap:.1rem}
   .actions .btn {padding:.6rem .7rem}
-  .hero {padding-top:6.5rem}
+  .hero {padding-top:5.6rem}
+  .workflow {margin-top:1.75rem}
   h2 {font-size:2rem}
   .links {gap:.5rem}
   .degree {column-gap:.75rem}
@@ -258,7 +290,7 @@ footer h2 {font-size:clamp(3rem,5vw,5rem)}
 }
 @media print {
   :root,:root[data-theme] {--paper:white;--ink:#111;--muted:#222;color-scheme:light}
-  header,.links,.sky,.skip,.plus,.expand,.copy svg,.search,.results,.signoff,#clock,.medal,summary::before,details::before,details::after {display:none}
+  header,.links,.sky,.workflow,.scroll,dialog,.skip,.plus,.expand,.copy svg,.search,.results,.signoff,#clock,.medal,summary::before,details::before,details::after {display:none}
   body {font-size:10pt}
   .hero,section.content,#skills,footer,[data-theme] footer {background:none; padding:8pt 0; min-height:0}
   .wrap,.intro {width:100%; max-width:none}
