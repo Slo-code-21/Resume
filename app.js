@@ -18,8 +18,28 @@ function contactLink(label, url, icon, primary = false) {
   return link
 }
 
-select('.brand').append(resume.initials, element('span', '', '.'))
-select('h1').append(resume.name, element('span', '', '.'))
+function icon(name) {
+  const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg')
+  const use = document.createElementNS(svg.namespaceURI, 'use')
+  use.setAttribute('href', '#i-' + name)
+  svg.setAttribute('aria-hidden', 'true')
+  svg.append(use)
+  return svg
+}
+
+const localTime = new Intl.DateTimeFormat('en-US', {
+  timeZone: 'Asia/Kolkata', hour: 'numeric', minute: '2-digit', hour12: true
+})
+function displayTime() {
+  const now = new Date()
+  const clock = select('#clock')
+  clock.dateTime = now.toISOString()
+  clock.textContent = localTime.format(now)
+}
+displayTime()
+setInterval(displayTime, 15000)
+
+select('h1').textContent = resume.name
 select('.role').textContent = resume.role
 select('.intro').textContent = resume.intro
 for (const row of document.querySelectorAll('.links')) {
@@ -35,7 +55,7 @@ copy.setAttribute('aria-label', 'Copy email address ' + resume.email)
 copy.insertAdjacentHTML('beforeend', '<svg aria-hidden="true"><use href="#i-copy"/></svg>')
 const feedback = element('span', 'feedback')
 feedback.setAttribute('role', 'status')
-select('footer .wrap').append(copy, feedback)
+select('.email').append(copy, feedback)
 let timeout
 copy.addEventListener('click', async () => {
   try {
@@ -58,13 +78,15 @@ function section(id, title) {
   block.id = id
   const heading = element('div', 'heading')
   heading.append(element('h2', '', title))
-  block.append(heading)
+  const inner = element('div', 'wrap')
+  inner.append(heading)
+  block.append(inner)
   select('#resume').append(block)
-  return block
+  return inner
 }
 
 const jobs = section('experience', 'Experience')
-const expand = element('button')
+const expand = element('button', 'expand')
 jobs.querySelector('.heading').append(expand)
 const entries = resume.experience.map((job, index) => {
   const details = element('details')
@@ -76,7 +98,11 @@ const entries = resume.experience.map((job, index) => {
   summary.append(element('span', 'date', job.date), label, plus)
   const detail = element('div', 'detail')
   const list = element('ul')
-  for (const point of job.points) list.append(element('li', '', point))
+  for (const [title, description] of job.points) {
+    const row = element('li')
+    row.append(element('strong', '', title), ' ' + description)
+    list.append(row)
+  }
   detail.append(list)
   details.append(summary, detail)
   jobs.append(details)
@@ -85,7 +111,8 @@ const entries = resume.experience.map((job, index) => {
 })
 const allOpen = () => entries.every(entry => entry.open)
 function updateExpand() {
-  expand.textContent = allOpen() ? 'Collapse all' : 'Expand all'
+  const expanded = allOpen()
+  expand.replaceChildren(icon(expanded ? 'collapse' : 'expand'), expanded ? 'Collapse all' : 'Expand all')
 }
 entries.forEach(entry => entry.addEventListener('toggle', updateExpand))
 expand.addEventListener('click', () => {
@@ -96,6 +123,16 @@ expand.addEventListener('click', () => {
 updateExpand()
 
 const skills = section('skills', 'Technical skills')
+const search = element('label', 'search')
+const input = element('input')
+input.type = 'search'
+input.placeholder = 'Search skills'
+input.setAttribute('aria-label', 'Search skills')
+const results = element('p', 'results')
+results.setAttribute('role', 'status')
+search.append(icon('search'), input)
+skills.querySelector('.heading').append(search)
+skills.append(results)
 for (const [name, items] of Object.entries(resume.skills)) {
   const group = element('div', 'skill')
   const tags = element('ul', 'tags')
@@ -103,12 +140,28 @@ for (const [name, items] of Object.entries(resume.skills)) {
   group.append(element('h3', '', name), tags)
   skills.append(group)
 }
+input.addEventListener('input', () => {
+  const term = input.value.trim().toLowerCase()
+  let count = 0
+  for (const group of skills.querySelectorAll('.skill')) {
+    const match = group.querySelector('h3').textContent.toLowerCase().includes(term)
+    const list = group.querySelectorAll('li')
+    for (const item of list) {
+      item.hidden = !match && !item.textContent.toLowerCase().includes(term)
+      if (!item.hidden) count++
+    }
+    group.hidden = !group.querySelector('li:not([hidden])')
+  }
+  results.textContent = !term ? '' : count ? count + (count === 1 ? ' skill' : ' skills') : 'No matching skills. Try a broader search.'
+})
 const education = section('education', 'Education & certification')
 for (const item of resume.education) {
   const row = element('div', 'degree')
   const description = element('div')
   description.append(element('h3', '', item.title), element('p', 'company', item.organization))
-  row.append(element('span', 'date', item.date), description)
+  const medal = element('div', 'medal')
+  medal.append(icon(item.icon))
+  row.append(medal, description, element('span', 'date', item.date))
   education.append(row)
 }
 
@@ -119,9 +172,16 @@ function setMenu(open) {
   menu.setAttribute('aria-expanded', String(open))
   select('#menu use').setAttribute('href', open ? '#i-close' : '#i-menu')
 }
-menu.addEventListener('click', () => setMenu(!header.classList.contains('open')))
+menu.addEventListener('click', () => {
+  const opening = !header.classList.contains('open')
+  setMenu(opening)
+  if (opening) select('nav a').focus({preventScroll: true})
+})
+header.addEventListener('focusout', event => {
+  if (event.relatedTarget && !header.contains(event.relatedTarget)) setMenu(false)
+})
 document.addEventListener('click', event => {
-  if (!menu.contains(event.target)) setMenu(false)
+  if (!menu.contains(event.target) && header.classList.contains('open')) setMenu(false)
 })
 document.addEventListener('keydown', event => {
   if (event.key === 'Escape' && header.classList.contains('open')) {
@@ -129,7 +189,7 @@ document.addEventListener('keydown', event => {
     menu.focus()
   }
 })
-const sections = [select('#about'), jobs, skills, education, select('#contact')]
+const sections = [...document.querySelectorAll('main section, #contact')]
 const links = sections.map(block => {
   const link = element('a', '', block.id[0].toUpperCase() + block.id.slice(1))
   link.href = '#' + block.id
@@ -173,5 +233,5 @@ window.addEventListener('beforeprint', () => {
   entries.forEach(entry => { entry.open = true })
 })
 window.addEventListener('afterprint', () => {
-  entries.forEach((entry, i) => { entry.open = previous[i] })
+  if (previous) entries.forEach((entry, i) => { entry.open = previous[i] })
 })
