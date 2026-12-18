@@ -12,13 +12,27 @@ const resume = {
       company: 'Flex',
       location: 'Pune, India',
       date: 'Nov 2026 – Present',
-      promotion: 'Promoted from Associate Software Engineer (Jul 2024 – Oct 2026).',
+      promotion: 'Promoted to Developer – IT in November 2026.',
       points: [
         ['Snowflake deployments', 'I eliminated manual deployment work by building a ServiceNow catalog that routes requests through one to four approval levels and rejects pending requests after 30 days.'],
         ['Platinum Award', 'I earned this award for connecting ServiceNow and SolarWinds with Airtel and TATA. Two-way REST integrations keep network incident tickets in sync.'],
         ['IT integrations', 'I connected Grafana alerts to incident creation, integrated Intelligent Hub for asset management and automated Oracle database refreshes.'],
         ['Infrastructure automation', 'I built PowerShell and JDBC workflows for remote infrastructure management and automated retries for failed orchestration tasks.'],
         ['Upgrade testing', 'I used ServiceNow Automated Test Framework (ATF) to run smoke tests and reduce manual checks during annual platform upgrades.']
+      ]
+    },
+    {
+      title: 'Associate Software Engineer',
+      company: 'Flex',
+      location: 'Pune, India',
+      date: 'Jul 2024 – Oct 2026',
+      points: [
+        ["IT service management", "Managed incidents, service requests and change requests in ServiceNow while meeting SLA targets."],
+        ["Access management", "Supported user administration by managing accounts, assigning roles and updating permissions."],
+        ["User experience", "Configured UI Policies, Business Rules, Client Scripts and UI Actions to improve the user experience."],
+        ["Service Catalog", "Helped design catalog items and approval workflows for service requests."],
+        ["Reporting", "Built and maintained reports and dashboards to track ITSM performance and key metrics."],
+        ["Troubleshooting", "Worked with cross-functional teams to diagnose and resolve ServiceNow platform issues."]
       ]
     },
     {
