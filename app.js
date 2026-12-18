@@ -97,7 +97,7 @@ const entries = resume.experience.map((job, index) => {
   detail.append(list)
   details.append(summary, detail)
   jobs.append(details)
-  details.open = index === 0
+  details.open = index < 2
   return details
 })
 const allOpen = () => entries.every(entry => entry.open)
