@@ -2,7 +2,7 @@
 const resume = {
   name: 'Krutika Patil',
   role: 'Developer – IT at Flex',
-  intro: 'I build ServiceNow workflows that automate software deployments and keep incident tickets in sync across systems.',
+  intro: 'I have 2.7 years of experience building IT service management solutions in ServiceNow. I develop service catalogs, integrate third-party systems, and automate workflows.',
   github: 'https://github.com/Slo-code-21',
   linkedin: 'https://linkedin.com/in/krutika-patil0',
   email: 'patilkrutika327@gmail.com',

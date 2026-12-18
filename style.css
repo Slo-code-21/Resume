@@ -3,34 +3,34 @@
 
 :root {
   color-scheme: light;
-  --paper: #fcfffe;
-  --ink: #092e34;
-  --muted: #435c61;
-  --accent: #006c58;
-  --line: #d7e6e3;
-  --panel: #eff8f6;
-  --header: #fcfffef2;
-  --button: #07363b;
-  --on-button: #ffffff;
-  --spot: #dcf8dd;
-  --rail: #14846b;
+  --paper: #fffaf4;
+  --ink: #392317;
+  --muted: #634935;
+  --accent: #744323;
+  --line: #e7d6c7;
+  --panel: #f7eee4;
+  --header: #fffaf4f2;
+  --button: #462918;
+  --on-button: #fffaf4;
+  --spot: #f2dfc9;
+  --rail: #995e35;
   --bar: 84px;
   scroll-padding-top: var(--bar);
   scroll-behavior:smooth;
 }
 :root[data-theme="dark"] {
   color-scheme:dark;
-  --paper:#061d21;
-  --ink:#effff9;
-  --muted:#b9d6d0;
-  --line:#29494a;
-  --panel:#0c292e;
-  --header:#061d21f2;
-  --button:#9aeab2;
-  --on-button:#073637;
-  --spot:#163f3e;
-  --accent:#9feeb5;
-  --rail:#8fe29a;
+  --paper:#211710;
+  --ink:#fff5e6;
+  --muted:#e2cbb6;
+  --line:#594334;
+  --panel:#302219;
+  --header:#211710f2;
+  --button:#f0c99f;
+  --on-button:#311f12;
+  --spot:#503521;
+  --accent:#f8c897;
+  --rail:#ecb884;
 }
 * {box-sizing:border-box}
 body,h1,h2,h3,p,ul {margin:0}
@@ -71,14 +71,14 @@ nav a[aria-current]::after,nav a:hover::after {transform:scaleX(1)}
   position:relative; isolation:isolate; display:flex; flex-direction:column;
   justify-content:center; align-items:center; text-align:center;
   min-height:100vh; min-height:100dvh; padding:calc(var(--bar) + 2rem) 0 max(9rem,19vh);
-  background:#e5fbf7;
+  background:#f6e6d1;
 }
 .sky,.sky::before {position:absolute;inset:0}
 .sky {z-index:-1;overflow:hidden}
 .sky::before {content:""}
-.sky::before {background:url(assets/flow.webp) center / 100% 100% no-repeat}
-[data-theme=dark] .hero {background:#052329}
-[data-theme=dark] .sky::before {filter:invert(1) hue-rotate(178deg);opacity:.63}
+.sky::before {background:url(assets/flow.webp?v=7) center / 100% 100% no-repeat}
+[data-theme=dark] .hero {background:#211710}
+[data-theme=dark] .sky::before {filter:invert(1) sepia(1);opacity:.42}
 .hero-copy {display:flex; flex-direction:column; align-items:center}
 h1,h2,h3,.title {font-weight:700; text-wrap:balance}
 h1 {font-size:clamp(4.5rem,7.4vw,8rem); letter-spacing:-.054em; line-height:1; padding-right:.06em}
@@ -145,8 +145,8 @@ details+details::after {content:"";position:absolute;top:0;left:calc(var(--time)
 .medal {width:55px;height:55px;border-radius:50%;background:var(--spot);display:grid;place-items:center}
 .medal svg {width:26px;height:26px;stroke-width:1.6}
 .degree .medal:has(use[href="#i-cap"]) {background:var(--panel)}
-footer {padding:4rem 0 2rem;background:linear-gradient(120deg,#dcf9f5,#e0faea 75%,#9aeab2)}
-[data-theme=dark] footer {background:linear-gradient(120deg,#113436,#0d343b 75%,#175347)}
+footer {padding:4rem 0 2rem;background:linear-gradient(120deg,#f6e8d8,#f2dfc9 75%,#e2bd98)}
+[data-theme=dark] footer {background:linear-gradient(120deg,#38271c,#342317 75%,#523723)}
 footer h2 {font-size:clamp(3rem,5vw,5rem)}
 .email {margin-top:1rem}
 .copy {font-size:1.15rem;letter-spacing:-.025em;overflow-wrap:anywhere}
@@ -167,7 +167,7 @@ footer h2 {font-size:clamp(3rem,5vw,5rem)}
   :root {--bar:72px}
   .bar {width:90%; grid-template-columns:1fr}
   #menu {display:flex}
-  nav {display:none; position:absolute; top:100%; left:0; padding:1.1rem 5% 1.7rem; width:100%; background:var(--paper); box-shadow:0 15px 20px #07363b14}
+  nav {display:none; position:absolute; top:100%; left:0; padding:1.1rem 5% 1.7rem; width:100%; background:var(--paper); box-shadow:0 15px 20px #39231714}
   header.open nav {display:flex; flex-direction:column; align-items:start; gap:.3rem}
   h1 {font-size:9vw}
 
@@ -250,3 +250,5 @@ footer h2 {font-size:clamp(3rem,5vw,5rem)}
 }
 .promotion {font-weight:600;margin:0 0 1rem;color:var(--ink)}
 .specialty {font-size:clamp(.75rem,1vw,.9rem);letter-spacing:.16em;text-transform:uppercase;font-weight:700;color:var(--accent);margin-bottom:1.25rem}
+
+.hero .intro {max-width:min(36em,94%);margin-top:1.1rem;font-size:clamp(1rem,1.2vw,1.14rem);line-height:1.6;text-wrap:balance;color:var(--muted)}
