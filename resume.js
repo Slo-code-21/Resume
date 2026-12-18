@@ -1,17 +1,18 @@
 // Only include information that can be published. Update the downloadable CV separately.
 const resume = {
   name: 'Krutika Patil',
-  role: 'Associate Software Engineer at Flex',
+  role: 'Developer – IT at Flex',
   intro: 'I build ServiceNow workflows that automate software deployments and keep incident tickets in sync across systems.',
   github: 'https://github.com/Slo-code-21',
   linkedin: 'https://linkedin.com/in/krutika-patil0',
   email: 'patilkrutika327@gmail.com',
   experience: [
     {
-      title: 'Associate Software Engineer',
+      title: 'Developer – IT',
       company: 'Flex',
       location: 'Pune, India',
-      date: 'Jul 2024 – Present',
+      date: 'Nov 2026 – Present',
+      promotion: 'Promoted from Associate Software Engineer (Jul 2024 – Oct 2026).',
       points: [
         ['Snowflake deployments', 'I eliminated manual deployment work by building a ServiceNow catalog that routes requests through one to four approval levels and rejects pending requests after 30 days.'],
         ['Platinum Award', 'I earned this award for connecting ServiceNow and SolarWinds with Airtel and TATA. Two-way REST integrations keep network incident tickets in sync.'],
