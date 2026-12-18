@@ -46,9 +46,7 @@ svg {display:block; width:21px; height:21px; flex:none; fill:none; stroke:curren
 .skip:focus {top:10px}
 header {position:fixed; inset:0 0 auto; z-index:5; transition:background .25s}
 header.solid,header.open {background:var(--header); backdrop-filter:blur(16px); box-shadow:0 1px var(--line)}
-.bar {width:min(88%,1340px); display:grid; grid-template-columns:1fr auto 1fr; align-items:center; height:var(--bar)}
-.brand {width:53px; padding-block:6px}
-.brand svg {width:100%; height:auto; stroke:none; fill:currentColor}
+.bar {width:min(88%,1340px); display:grid; grid-template-columns:1fr auto; align-items:center; height:var(--bar)}
 nav,.actions,.btn,.icon,.links,.place,.heading,.expand,.copy,.contact-line,.signoff,.search {display:flex; align-items:center}
 nav {font-size:.9625rem; gap:clamp(1.45rem,2.8vw,2.9rem)}
 nav a {position:relative; padding:.6rem 0; font-weight:700; letter-spacing:-.018em}
@@ -80,12 +78,13 @@ nav a[aria-current]::after,nav a:hover::after {transform:scaleX(1)}
 .sky::before,.sky::after {content:""}
 .sky::before {background:url(assets/flow.webp) center / 100% 100% no-repeat}
 .sky::after {
+  opacity:.45;
   background:radial-gradient(circle,#157a6e40 .85px,transparent 1.1px) center / 23px 23px;
   mask-image:radial-gradient(ellipse 44% 52% at center,transparent 42%,#000 90%,transparent 150%);
 }
 [data-theme=dark] .hero {background:#052329}
 [data-theme=dark] .sky::before {filter:invert(1) hue-rotate(178deg);opacity:.63}
-[data-theme=dark] .sky::after {opacity:.55;background-image:radial-gradient(circle,#83eca780 1px,transparent 1.2px)}
+[data-theme=dark] .sky::after {opacity:.28;background-image:radial-gradient(circle,#83eca780 1px,transparent 1.2px)}
 .workflow {position:absolute;inset:0;pointer-events:none;--size:clamp(54px,4.8vw,80px)}
 .wires {width:100%;height:100%;stroke:#228f8385;stroke-width:1.4}
 .wires path,.wires use {vector-effect:non-scaling-stroke}
@@ -211,9 +210,8 @@ footer h2 {font-size:clamp(3rem,5vw,5rem)}
 }
 @media(max-width:940px) {
   :root {--bar:72px}
-  .bar {width:90%; grid-template-columns:1fr auto}
+  .bar {width:90%; grid-template-columns:1fr}
   #menu {display:flex}
-  .brand {width:46px}
   nav {display:none; position:absolute; top:100%; left:0; padding:1.1rem 5% 1.7rem; width:100%; background:var(--paper); box-shadow:0 15px 20px #07363b14}
   header.open nav {display:flex; flex-direction:column; align-items:start; gap:.3rem}
   .intro {max-width:28em}
@@ -230,7 +228,6 @@ footer h2 {font-size:clamp(3rem,5vw,5rem)}
 }
 @media(max-width:760px) {
   :root {--bar:66px}
-  .brand {width:41px}
   .actions {gap:.3rem}
   .actions .btn {font-size:.875rem; min-height:40px;padding:.65rem .95rem;gap:.4rem}
   .actions .btn svg {width:16px;height:16px}
@@ -308,3 +305,4 @@ footer h2 {font-size:clamp(3rem,5vw,5rem)}
   .degree .medal + div {grid-area:1/2}
   details,.skill,.degree {break-inside:avoid}
 }
+.promotion {font-weight:600;margin:0 0 1rem;color:var(--ink)}

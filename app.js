@@ -103,6 +103,7 @@ const entries = resume.experience.map((job, index) => {
     row.append(element('strong', '', title), ' ' + description)
     list.append(row)
   }
+  if (job.promotion) detail.append(element('p', 'promotion', job.promotion))
   detail.append(list)
   details.append(summary, detail)
   jobs.append(details)
