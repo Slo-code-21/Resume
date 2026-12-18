@@ -29,6 +29,7 @@ function icon(name) {
 
 select('h1').textContent = resume.name
 select('.role').textContent = resume.role
+select('.intro').textContent = resume.intro
 for (const row of document.querySelectorAll('.links')) {
   row.append(
     contactLink('Get in touch', 'mailto:' + resume.email, 'mail', true))
