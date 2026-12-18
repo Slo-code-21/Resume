@@ -190,7 +190,7 @@ details+details::after {content:"";position:absolute;top:0;left:calc(var(--time)
 .degree {display:grid;grid-template-columns:auto 1fr auto;align-items:center; gap:1.5rem;padding:1.9rem 0;border-top:1px solid var(--line)}
 .medal {width:55px;height:55px;border-radius:50%;background:var(--spot);display:grid;place-items:center}
 .medal svg {width:26px;height:26px;stroke-width:1.6}
-.degree+.degree .medal {background:var(--panel)}
+.degree .medal:has(use[href="#i-cap"]) {background:var(--panel)}
 footer {padding:4rem 0 2rem;background:linear-gradient(120deg,#dcf9f5,#e0faea 75%,#9aeab2)}
 [data-theme=dark] footer {background:linear-gradient(120deg,#113436,#0d343b 75%,#175347)}
 footer h2 {font-size:clamp(3rem,5vw,5rem)}

@@ -154,7 +154,7 @@ input.addEventListener('input', () => {
   }
   results.textContent = !term ? '' : count ? count + (count === 1 ? ' skill' : ' skills') : 'No matching skills. Try a broader search.'
 })
-const education = section('education', 'Education & certification')
+const education = section('education', 'Education & certifications')
 for (const item of resume.education) {
   const row = element('div', 'degree')
   const description = element('div')
