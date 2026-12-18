@@ -27,24 +27,13 @@ function icon(name) {
   return svg
 }
 
-const localTime = new Intl.DateTimeFormat('en-US', {
-  timeZone: 'Asia/Kolkata', hour: 'numeric', minute: '2-digit', hour12: true
-})
-function displayTime() {
-  const now = new Date()
-  const clock = select('#clock')
-  clock.dateTime = now.toISOString()
-  clock.textContent = localTime.format(now)
-}
-displayTime()
-setInterval(displayTime, 15000)
-
 select('h1').textContent = resume.name
 select('.role').textContent = resume.role
-select('.intro').textContent = resume.intro
 for (const row of document.querySelectorAll('.links')) {
   row.append(
-    contactLink('Get in touch', 'mailto:' + resume.email, 'mail', true),
+    contactLink('Get in touch', 'mailto:' + resume.email, 'mail', true))
+  if (row.closest('.hero')) continue
+  row.append(
     contactLink('LinkedIn', resume.linkedin, 'linkedin'),
     contactLink('GitHub', resume.github, 'github')
   )
@@ -235,37 +224,4 @@ window.addEventListener('beforeprint', () => {
 })
 window.addEventListener('afterprint', () => {
   if (previous) entries.forEach((entry, i) => { entry.open = previous[i] })
-})
-
-// Each illustration opens an example from the résumé without leaving the page.
-const examples = {
-  catalog: ['Service catalog', 1, 1],
-  flows: ['Approval workflows', 0, 0],
-  code: ['Automation', 0, 3],
-  incidents: ['Incident management', 0, 1],
-  data: ['Integrations', 0, 2],
-  testing: ['Automated testing', 0, 4]
-}
-const dialog = select('#example')
-for (const button of document.querySelectorAll('.workflow button')) {
-  const [label, job, point] = examples[button.dataset.item]
-  button.setAttribute('aria-label', label)
-  button.setAttribute('aria-haspopup', 'dialog')
-  button.addEventListener('click', () => {
-    const [title, description] = resume.experience[job].points[point]
-    dialog.querySelector('.example-icon').replaceChildren(button.firstElementChild.cloneNode(true))
-    dialog.querySelector('h2').textContent = title
-    dialog.querySelector('p').textContent = description
-    dialog.querySelector('a').onclick = () => {
-      entries[job].open = true
-      dialog.close()
-    }
-    dialog.showModal()
-  })
-}
-dialog.addEventListener('click', event => {
-  if (event.target !== dialog) return
-  const box = dialog.getBoundingClientRect()
-  if (event.clientX < box.left || event.clientX > box.right ||
-      event.clientY < box.top || event.clientY > box.bottom) dialog.close()
 })
