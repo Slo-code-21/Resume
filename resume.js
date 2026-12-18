@@ -49,6 +49,18 @@ const resume = {
   },
   education: [
     {
+      title: 'Certified Implementation Specialist – Data Foundations (CMDB and CSDM) (CIS-DF)',
+      organization: 'ServiceNow',
+      date: 'Aug 2026',
+      icon: 'award'
+    },
+    {
+      title: 'Certified Application Developer (CAD)',
+      organization: 'ServiceNow',
+      date: 'May 2026',
+      icon: 'award'
+    },
+    {
       title: 'Certified System Administrator (CSA)',
       organization: 'ServiceNow',
       date: 'Mar 2026',

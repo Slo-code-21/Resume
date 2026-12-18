@@ -1,6 +1,6 @@
 # Krutika Patil
 
-Interactive résumé featuring an interactive ServiceNow workflow background, local time in Pune, a career timeline, searchable skills, education, a ServiceNow certification and a downloadable CV.
+Interactive résumé featuring an interactive ServiceNow workflow background, local time in Pune, a career timeline, searchable skills, education, three ServiceNow certifications and a downloadable CV.
 
 ## Preview
 
