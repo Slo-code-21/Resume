@@ -12,10 +12,9 @@ const resume = {
       company: 'Flex',
       location: 'Pune, India',
       date: 'Nov 2026 – Present',
-      promotion: 'Promoted to Developer – IT in November 2026.',
       points: [
         ['Snowflake deployments', 'I eliminated manual deployment work by building a ServiceNow catalog that routes requests through one to four approval levels and rejects pending requests after 30 days.'],
-        ['Platinum Award', 'I earned this award for connecting ServiceNow and SolarWinds with Airtel and TATA. Two-way REST integrations keep network incident tickets in sync.'],
+        ['Network incident integrations', 'I connected ServiceNow and SolarWinds with Airtel and TATA. Two-way REST integrations keep network incident tickets in sync.'],
         ['IT integrations', 'I connected Grafana alerts to incident creation, integrated Intelligent Hub for asset management and automated Oracle database refreshes.'],
         ['Infrastructure automation', 'I built PowerShell and JDBC workflows for remote infrastructure management and automated retries for failed orchestration tasks.'],
         ['Upgrade testing', 'I used ServiceNow Automated Test Framework (ATF) to run smoke tests and reduce manual checks during annual platform upgrades.']
