@@ -76,9 +76,9 @@ nav a[aria-current]::after,nav a:hover::after {transform:scaleX(1)}
 .sky,.sky::before {position:absolute;inset:0}
 .sky {z-index:-1;overflow:hidden}
 .sky::before {content:""}
-.sky::before {background:url(assets/flow.webp?v=7) center / 100% 100% no-repeat;filter:grayscale(1);opacity:.34}
+.sky::before {background:url(assets/flow.webp?v=7) center / 100% 100% no-repeat;filter:saturate(.6);opacity:.72}
 [data-theme=dark] .hero {background:#171717}
-[data-theme=dark] .sky::before {filter:grayscale(1) invert(1);opacity:.52}
+[data-theme=dark] .sky::before {filter:invert(1) sepia(.8);opacity:.52}
 .hero-copy {display:flex; flex-direction:column; align-items:center}
 h1,h2,h3,.title {font-family:Georgia,"Times New Roman",serif;font-weight:700; text-wrap:balance}
 h1 {font-size:clamp(4.5rem,7.4vw,8rem); letter-spacing:-.04em; line-height:1; padding-right:.06em}
@@ -253,4 +253,18 @@ footer h2 {font-size:clamp(3rem,5vw,5rem)}
 
 .hero .intro {max-width:min(36em,94%);margin-top:1.1rem;font-size:clamp(1rem,1.2vw,1.14rem);line-height:1.6;text-wrap:balance;color:var(--muted)}
 
-.specialty::after {content:"";display:block;width:5rem;height:1px;background:var(--rail);margin:1.15rem auto 0}
+@media screen {
+  :root {--copper:#804727;--button:#382922;--accent:#72452e}
+  :root[data-theme=dark] {--copper:#efbf99;--button:#f5e3d6;--accent:#efbf99}
+  .specialty {display:flex;align-items:center;gap:1rem}
+  .specialty::before,.specialty::after {content:"";height:1px;width:clamp(1.5rem,4vw,4rem);background:currentColor;opacity:.55}
+  h1 {font-weight:400;letter-spacing:-.045em}
+  h1 em {color:var(--copper)}
+  .hero .intro {max-width:min(32em,94%);margin-top:.85rem}
+  .credentials {display:inline-flex;align-items:center;gap:.65rem;color:var(--copper);font-size:.83rem;letter-spacing:.08em;font-weight:700;padding:.65rem;margin-top:.5rem}
+  .credentials:hover {text-decoration:underline;text-underline-offset:4px}
+  .hero .links {margin-top:.85rem}
+  .hero .btn {box-shadow:0 5px 16px #39211420}
+  nav a[aria-current] {color:var(--copper)}
+}
+@media print {.credentials {display:none}}
