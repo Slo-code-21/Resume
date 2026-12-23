@@ -27,9 +27,7 @@ function icon(name) {
   return svg
 }
 
-const split = resume.name.lastIndexOf(' ')
-if (split > 0) select('h1').replaceChildren(resume.name.slice(0, split + 1), element('em', '', resume.name.slice(split + 1)))
-else select('h1').textContent = resume.name
+select('h1').textContent = resume.name
 select('.role').textContent = resume.role
 select('.intro').textContent = resume.intro
 for (const row of document.querySelectorAll('.links')) {
